@@ -56,7 +56,7 @@ pipeline {
             steps {
                 sshagent(['backend-sample-key']) {
                     withCredentials([
-                        file(credentialsId: 'backend-sample', variable: 'ENV_FILE')
+                        file(credentialsId: 'sfw-env', variable: 'ENV_FILE')
                     ]) {
                         sh '''
                             scp -o StrictHostKeyChecking=no "$ENV_FILE" $DEPLOY_HOST:$DEPLOY_DIR/.env
