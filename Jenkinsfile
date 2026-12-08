@@ -7,7 +7,7 @@ pipeline {
         HARBOR             = '15.206.68.130 /shetty-fashion-world'   // Harbor project must exist
         TAG                = "${env.BUILD_NUMBER}"                  // unique tag per build; 'latest' is also pushed
         DEPLOY_HOST        = 'ubuntu@15.206.68.130'
-        DEPLOY_DIR         = '/home/ubuntu/Backend'
+        DEPLOY_DIR         = '/home/ubuntu/'
         SERVICES           = 'frontend api-gateway user-service product-service cart-service order-service payment-service'
     }
 
@@ -52,18 +52,6 @@ pipeline {
             }
         }
 
-        stage('Copy Source to Deploy Server') {
-            steps {
-                sshagent(['backend-sample-key']) {
-                    sh '''
-                      ssh -o StrictHostKeyChecking=no $DEPLOY_HOST "mkdir -p $DEPLOY_DIR"
-                      tar -C sonar-src --exclude=.git --exclude=node_modules -cf - . \
-                        | ssh -o StrictHostKeyChecking=no $DEPLOY_HOST "tar -C $DEPLOY_DIR -xf -"
-                    '''
-                }
-            }
-        }
-
         stage('Add Environment File') {
             steps {
                 sshagent(['backend-sample-key']) {
@@ -79,23 +67,7 @@ pipeline {
             }
         }
 
-        stage('Build Images') {
-            steps {
-                sshagent(['backend-sample-key']) {
-                    // $HARBOR / $TAG / $DEPLOY_* expand here, then are exported on the server
-                    sh '''
-                      ssh -o StrictHostKeyChecking=no $DEPLOY_HOST "
-                        set -e
-                        cd $DEPLOY_DIR
-                        export HARBOR=$HARBOR TAG=$TAG
-                        docker compose build
-                      "
-                    '''
-                }
-            }
-        }
-
-        stage('Push Images to Harbor') {
+        stage('Deploy and Push Images to Harbor') {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'harbor-creds',
@@ -107,33 +79,26 @@ pipeline {
                           echo "$H_PASS" | ssh -o StrictHostKeyChecking=no $DEPLOY_HOST \
                             "docker login 15.206.68.130 -u $H_USER --password-stdin"
 
+                          
                           ssh -o StrictHostKeyChecking=no $DEPLOY_HOST "
-                            set -e
-                            for svc in $SERVICES; do
+                          set -e
+                          rm -rf shetty-fashion-world                                                                                                                            
+                          git clone -b main git@github.com:akshayshetty7709-tech/shetty-fashion-world-full.git 
+                          cd shetty-fashion-world-full
+                          cp $DEPLOY_DIR/.env .env
+                          docker compose down --remove-orphans || true
+                          docker compose up -d --build
+  
+                          for svc in $SERVICES; do
+                              IMG=\\$(docker compose images -q \\$svc | head -n1)
+                              docker tag \\$IMG $HARBOR/\\$svc:$TAG
+                              docker tag \\$IMG $HARBOR/\\$svc:latest
                               docker push $HARBOR/\\$svc:$TAG
-                              docker tag  $HARBOR/\\$svc:$TAG $HARBOR/\\$svc:latest
                               docker push $HARBOR/\\$svc:latest
                             done
                           "
                         '''
                     }
-                }
-            }
-        }
-
-        stage('Deploy with Docker Compose') {
-            steps {
-                sshagent(['backend-sample-key']) {
-                    sh '''
-                      ssh -o StrictHostKeyChecking=no $DEPLOY_HOST "
-                        set -e
-                        cd $DEPLOY_DIR
-                        export HARBOR=$HARBOR TAG=$TAG
-                        docker compose down || true
-                        docker compose up -d
-                        docker image prune -f
-                      "
-                    '''
                 }
             }
         }
