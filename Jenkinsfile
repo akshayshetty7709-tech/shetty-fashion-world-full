@@ -82,7 +82,7 @@ pipeline {
                           
                           ssh -o StrictHostKeyChecking=no $DEPLOY_HOST "
                           set -e
-                          rm -rf shetty-fashion-world                                                                                                                            
+                          rm -rf shetty-fashion-world-full                                                                                                                            
                           git clone -b main git@github.com:akshayshetty7709-tech/shetty-fashion-world-full.git 
                           cd shetty-fashion-world-full
                           cp $DEPLOY_DIR/.env .env
