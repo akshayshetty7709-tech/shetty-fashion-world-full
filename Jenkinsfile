@@ -109,7 +109,7 @@ pipeline {
                     // waits up to ~1 minute for every backend service to be healthy AND the website (port 80)
                     // to reach the gateway through /api
                     sh '''
-                      ssh -o StrictHostKeyChecking=no $DEPLOY_HOST 'for i in $(seq 1 12); do curl -fsS http://localhost:3000/health/all && curl -fsS http://localhost/api/health && exit 0; sleep 5; done; exit 1'
+                      ssh -o StrictHostKeyChecking=no $DEPLOY_HOST 'for i in $(seq 1 12); do curl -fsS http://localhost:3000/health/all && curl -fsS http://localhost:8080/api/health && exit 0; sleep 5; done; exit 1'
                     '''
                 }
             }
