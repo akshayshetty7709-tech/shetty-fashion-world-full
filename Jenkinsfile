@@ -90,11 +90,9 @@ pipeline {
                           docker compose up -d --build
   
                           for svc in $SERVICES; do
-                              IMG=\\$(docker compose images -q \\$svc | head -n1)
-                              docker tag \\$IMG $HARBOR/\\$svc:$TAG
-                              docker tag \\$IMG $HARBOR/\\$svc:latest
-                              docker push $HARBOR/\\$svc:$TAG
-                              docker push $HARBOR/\\$svc:latest
+                              docker tag \$HARBOR/\$svc:\$TAG \$HARBOR/\$svc:latest
+                              docker push \$HARBOR/\$svc:\$TAG
+                              docker push \$HARBOR/\$svc:latest
                             done
                           "
                         '''
