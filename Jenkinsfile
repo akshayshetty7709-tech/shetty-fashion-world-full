@@ -4,7 +4,7 @@ pipeline {
     environment {
         SONAR_PROJECT_KEY  = 'shetty-fashion-world-full'
         SONAR_PROJECT_NAME = 'shetty-fashion-world-full'
-        HARBOR             = '15.206.68.130 /shetty-fashion-world-full'   // Harbor project must exist
+        HARBOR             = '15.206.68.130/shetty-fashion-world-full'   // Harbor project must exist
         TAG                = "${env.BUILD_NUMBER}"                  // unique tag per build; 'latest' is also pushed
         DEPLOY_HOST        = 'ubuntu@15.206.68.130'
         DEPLOY_DIR         = '/home/ubuntu/'
