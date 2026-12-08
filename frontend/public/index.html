@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shetty Fashion World</title>
+  <meta name="description" content="Clothes, accessories and footwear for men, women and kids. Pay by UPI, card or cash on delivery.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23232a63'/%3E%3Crect y='62' width='100' height='10' fill='%23e3a72f'/%3E%3Crect y='72' width='100' height='10' fill='%23b3312f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#" data-action="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="border-band" aria-hidden="true"></div>
+    <div class="bar wrap">
+      <a class="logo" href="#/" aria-label="Shetty Fashion World, home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Shetty Fashion World</span>
+      </a>
+      <form class="search" id="search-form" role="search">
+        <input type="search" id="search-input" placeholder="Search sarees, jeans, watches" aria-label="Search products" autocomplete="off">
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+      <nav class="actions" aria-label="Account and cart">
+        <div class="account" id="account"></div>
+        <a class="cart-link" href="#/cart" id="cart-link">
+          <span>Cart</span>
+          <span class="badge" id="cart-badge" hidden>0</span>
+        </a>
+      </nav>
+    </div>
+    <nav class="cats wrap" id="cat-nav" aria-label="Shop by category">
+      <a href="#/" data-nav="all">All</a>
+      <a href="#/?category=clothing" data-nav="c:clothing">Clothing</a>
+      <a href="#/?category=accessories" data-nav="c:accessories">Accessories</a>
+      <a href="#/?category=footwear" data-nav="c:footwear">Footwear</a>
+      <span class="cats-gap" aria-hidden="true"></span>
+      <a href="#/?gender=men" data-nav="g:men">Men</a>
+      <a href="#/?gender=women" data-nav="g:women">Women</a>
+      <a href="#/?gender=kids" data-nav="g:kids">Kids</a>
+    </nav>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1"><p class="muted">Loading the store...</p></main>
+
+  <footer class="site-footer">
+    <div class="border-band" aria-hidden="true"></div>
+    <div class="wrap foot">
+      <p><strong>Shetty Fashion World</strong><br>Clothes, accessories and footwear for the whole family.</p>
+      <p class="muted">This is a sample store. Payments are simulated and no real money is charged.</p>
+    </div>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
