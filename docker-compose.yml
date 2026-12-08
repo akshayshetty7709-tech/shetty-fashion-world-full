@@ -83,7 +83,7 @@ services:
 
   product-service:
     build: ./product-service
-     environment:
+    environment:
       <<: *db-env
       PGDATABASE: products_db
     depends_on:
